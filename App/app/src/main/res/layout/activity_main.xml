@@ -53,12 +53,12 @@
             android:text="Promedio de Estudiantes"
             android:textAllCaps="false"
             android:textSize="16sp"
-            app:backgroundTint="@color/primary"
+            app:backgroundTint="@color/Promedio"
             app:cornerRadius="16dp"
+            app:elevation="4dp"
             app:icon="@drawable/ic_school"
             app:iconPadding="16dp"
-            app:iconSize="28dp"
-            app:elevation="4dp"/>
+            app:iconSize="28dp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSalario"
@@ -69,12 +69,12 @@
             android:text="Descuento de Salario"
             android:textAllCaps="false"
             android:textSize="16sp"
-            app:backgroundTint="@color/primary"
+            app:backgroundTint="@color/Descuento"
             app:cornerRadius="16dp"
+            app:elevation="4dp"
             app:icon="@drawable/ic_money"
             app:iconPadding="16dp"
-            app:iconSize="28dp"
-            app:elevation="4dp"/>
+            app:iconSize="28dp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnCalculadora"
@@ -84,12 +84,12 @@
             android:text="Calculadora Básica"
             android:textAllCaps="false"
             android:textSize="16sp"
-            app:backgroundTint="@color/primary"
+            app:backgroundTint="@color/Calculadora"
             app:cornerRadius="16dp"
+            app:elevation="4dp"
             app:icon="@drawable/ic_calculator"
             app:iconPadding="16dp"
-            app:iconSize="28dp"
-            app:elevation="4dp"/>
+            app:iconSize="28dp" />
 
     </LinearLayout>
 

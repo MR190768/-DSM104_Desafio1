@@ -7,4 +7,9 @@
     <color name="secondary">#03DAC6</color>
     <color name="background">#F8F9FA</color>
     <color name="text_title">#202124</color>
+    <color name="Bueno">#32a852</color>
+    <color name="Malo">#b03525</color>
+    <color name="Calculadora">#405169</color>
+    <color name="Promedio">#3470BE</color>
+    <color name="Descuento">#416593</color>
 </resources>
