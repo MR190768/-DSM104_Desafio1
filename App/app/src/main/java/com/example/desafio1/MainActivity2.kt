@@ -2,6 +2,7 @@ package com.example.desafio1
 
 import android.os.Bundle
 import android.view.View
+import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
@@ -29,8 +30,6 @@ class MainActivity2 : AppCompatActivity() {
             onBackPressedDispatcher.onBackPressed()
         }
 
-
-
         val Notas = arrayOf(
             findViewById<TextInputEditText>(R.id.Nota1),
             findViewById<TextInputEditText>(R.id.Nota2),
@@ -51,17 +50,21 @@ class MainActivity2 : AppCompatActivity() {
         val cvResultado = findViewById<MaterialCardView>(R.id.cvResultado)
         val tvResultado = findViewById<TextView>(R.id.tvResultado)
         val tvEstado = findViewById<TextView>(R.id.tvEstado)
+        val inTxt = findViewById<EditText>(R.id.inTxt)
 
-        btnCalcular.setOnClickListener {
+
+
+        fun calcularPromedio(){
             var promedioFinal = 0.0
             var sumaPorcentajes = 0
+            val nombre=inTxt.text.toString()
             var camposVacios = false
 
             for (i in 0..4) {
                 val nota = Notas[i].text.toString()
                 val porcentaje = Porcentajes[i].text.toString()
 
-                if (nota.isNotEmpty() && porcentaje.isNotEmpty()) {
+                if (nota.isNotEmpty() && porcentaje.isNotEmpty() && nombre.isNotEmpty()) {
                     val nota = nota.toDouble()
                     val porcentaje = porcentaje.toInt()
 
@@ -70,7 +73,6 @@ class MainActivity2 : AppCompatActivity() {
                         sumaPorcentajes += porcentaje
                     } else {
                         Toast.makeText(this, "Las notas deben estar entre 0 y 10", Toast.LENGTH_SHORT).show()
-                        return@setOnClickListener
                     }
                 } else {
                     camposVacios = true
@@ -81,19 +83,24 @@ class MainActivity2 : AppCompatActivity() {
                 Toast.makeText(this, "Por favor complete todos los campos", Toast.LENGTH_SHORT).show()
             } else if (sumaPorcentajes != 100) {
                 Toast.makeText(this, "La suma de los porcentajes debe ser 100% (Actual: $sumaPorcentajes%)", Toast.LENGTH_LONG).show()
-            } else {
+            }
+            else {
                 cvResultado.visibility = View.VISIBLE
                 val formattedPromedio = String.format("%.2f", promedioFinal)
                 tvResultado.text = "Promedio: $formattedPromedio"
 
                 if (promedioFinal >= 6.0) {
-                    tvEstado.text = "Estado: Aprobado"
+                    tvEstado.text = "${nombre.uppercase()}, Felicidades has Aprobado"
                     tvEstado.setTextColor(ContextCompat.getColor(this, R.color.Bueno))
                 } else {
-                    tvEstado.text = "Estado: Reprobado"
+                    tvEstado.text = "${nombre.uppercase()}, Lastimosamente has Reprobado"
                     tvEstado.setTextColor(ContextCompat.getColor(this, R.color.Malo))
                 }
             }
+        }
+
+        btnCalcular.setOnClickListener {
+            calcularPromedio()
         }
     }
 }

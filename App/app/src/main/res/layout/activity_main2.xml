@@ -19,7 +19,7 @@
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             app:navigationIcon="?attr/homeAsUpIndicator"
-            app:title="The ToolBox"
+            app:title="The toolbox"
             app:titleCentered="true" />
     </com.google.android.material.appbar.AppBarLayout>
 
@@ -46,6 +46,16 @@
                 android:textSize="32sp"
                 android:textStyle="bold" />
 
+
+            <EditText
+                android:id="@+id/inTxt"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:inputType="text"
+                android:hint="Ingresa tu nombre"
+                android:autofillHints="name"
+                 />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -191,7 +201,7 @@
                 </com.google.android.material.textfield.TextInputLayout>
             </LinearLayout>
 
-
+            <!-- Note 5 -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
