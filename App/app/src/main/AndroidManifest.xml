@@ -12,6 +12,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Desafio1">
         <activity
+            android:name=".Calculadora"
+            android:exported="false" />
+        <activity
             android:name=".DescuentoRenta"
             android:exported="false" />
         <activity
