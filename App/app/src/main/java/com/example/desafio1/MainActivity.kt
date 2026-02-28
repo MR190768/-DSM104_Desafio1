@@ -24,5 +24,10 @@ class MainActivity : AppCompatActivity() {
             val intent = Intent(this, MainActivity2::class.java)
             startActivity(intent)
         }
+
+        findViewById<MaterialButton>(R.id.btnSalario).setOnClickListener {
+            val intent = Intent(this, DescuentoRenta::class.java)
+            startActivity(intent)
+        }
     }
 }
