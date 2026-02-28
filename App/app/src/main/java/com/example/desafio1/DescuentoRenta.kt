@@ -35,9 +35,9 @@ class DescuentoRenta : AppCompatActivity() {
         val Rtotal = findViewById<TextView>(R.id.Rtotal)
         val cvResultado = findViewById<com.google.android.material.card.MaterialCardView>(R.id.cvResultado)
 
-        fun calcularDescuentos(DesSalario: Double,AFP: Double, ISSS: Double,porRenta: Double,cuotRenta: Double,nombre: String){
+        fun calcularDescuentos(DesSalario: Double,AFP: Double, ISSS: Double,porRenta: Double,cuotRenta: Double,nombre: String, sobreExcedente: Double){
 
-            val Renta=DesSalario*porRenta+cuotRenta
+            val Renta=(DesSalario-sobreExcedente)*porRenta+cuotRenta
             val descTotal=AFP+ISSS+Renta
             val sueldoLiquido=DesSalario-Renta
 
@@ -65,7 +65,7 @@ class DescuentoRenta : AppCompatActivity() {
 
             val porcRentaT2=0.10
             val cuotRentaT2=17.67
-            val limRentaT2=472
+            val limRentaT2=472.00
 
             val porcRentaT3=0.20
             val cuotRentaT3=60.00
@@ -91,10 +91,10 @@ class DescuentoRenta : AppCompatActivity() {
                 val desSalario=salario-AFP-ISSS
 
                 when{
-                    desSalario <= limRentaT2 ->calcularDescuentos(desSalario,porcAFP,porcISSS,0.0,0.0,nombre)
-                    desSalario in limRentaT2+0.01..limRentaT3 -> calcularDescuentos(desSalario,AFP,ISSS,porcRentaT2,cuotRentaT2,nombre)
-                    desSalario in limRentaT3+0.01..limRentaT4 -> calcularDescuentos(desSalario,AFP,ISSS,porcRentaT3,cuotRentaT3,nombre)
-                    desSalario > limRentaT4 -> calcularDescuentos(desSalario,AFP,ISSS,porcRentaT4,cuotRentaT4,nombre)
+                    desSalario <= limRentaT2 ->calcularDescuentos(desSalario,porcAFP,porcISSS,0.0,0.0,nombre,0.0)
+                    desSalario in limRentaT2+0.01..limRentaT3 -> calcularDescuentos(desSalario,AFP,ISSS,porcRentaT2,cuotRentaT2,nombre,limRentaT2)
+                    desSalario in limRentaT3+0.01..limRentaT4 -> calcularDescuentos(desSalario,AFP,ISSS,porcRentaT3,cuotRentaT3,nombre,limRentaT3)
+                    desSalario > limRentaT4 -> calcularDescuentos(desSalario,AFP,ISSS,porcRentaT4,cuotRentaT4,nombre,limRentaT4)
                 }
             }
             else{
